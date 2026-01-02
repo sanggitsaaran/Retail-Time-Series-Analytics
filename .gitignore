@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.ipynb_checkpoints/
+*.env
+.venv
+env/
+venv/
+
+# Spark
+spark-warehouse/
+metastore_db/
+*.derby
+
+# VS Code
+.vscode/
+
+# Data (Large files & Generated Data)
+*.csv
+*.parquet
+processed_features_parquet/
+m5-forecasting-accuracy/
+data/
+datasets/
+
+# OS Generated
+Thumbs.db
+Desktop.ini
+.DS_Store

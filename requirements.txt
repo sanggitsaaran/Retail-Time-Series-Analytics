@@ -1,0 +1,10 @@
+pyspark
+pandas
+numpy==1.23.5
+matplotlib
+statsmodels
+scikit-learn
+tensorflow
+kagglehub
+findspark
+pyarrow
