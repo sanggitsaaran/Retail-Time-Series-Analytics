@@ -8,3 +8,5 @@ tensorflow
 kagglehub
 findspark
 pyarrow
+xgboost
+shap

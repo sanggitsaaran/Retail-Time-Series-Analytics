@@ -23,6 +23,8 @@ processed_features_parquet/
 m5-forecasting-accuracy/
 data/
 datasets/
+stream_data/
+models/
 
 # OS Generated
 Thumbs.db

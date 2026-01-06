@@ -27,12 +27,30 @@ The project is divided into three main stages, represented by three Jupyter Note
         *   **LSTM (Keras):** Deep Learning model for sequence prediction.
     *   **Novelty:** **Time-Varying Contextual Elasticity** using Rolling OLS to analyze how the sensitivity of sales to oil prices changes over time (with Confidence Intervals).
 
+4.  **`advanced_analytics.ipynb` (Streaming & XAI)** ⭐ NEW
+    *   **Objective:** Demonstrate advanced Big Data and Explainability capabilities.
+    *   **Section 1 - Structured Streaming:**
+        *   Real-time inference using Spark Structured Streaming.
+        *   Simulates continuous data arrival and applies the GBT model on micro-batches.
+        *   Demonstrates the **Velocity** dimension of Big Data.
+    *   **Section 2 - SHAP Explainability (XAI):**
+        *   Uses a **Surrogate Model** approach (XGBoost) for SHAP compatibility.
+        *   Generates Summary Plots, Force Plots, Waterfall Plots, and Dependence Plots.
+        *   Makes the "black box" GBT model interpretable.
+
+### 📂 Additional Folders
+
+*   **`stream_data/`**: Contains simulated streaming input data and checkpoints.
+*   **`models/`**: Saved GBT model for streaming inference.
+*   **`processed_features_parquet/`**: Parquet files from feature engineering.
+
 ### 🛠️ Technologies & Libraries
 
-*   **Big Data:** Apache Spark (PySpark)
+*   **Big Data:** Apache Spark (PySpark), Structured Streaming
 *   **Time Series:** Statsmodels (SARIMAX, RollingOLS, ADF)
 *   **Deep Learning:** TensorFlow / Keras (LSTM)
-*   **Machine Learning:** Scikit-Learn (Metrics, Preprocessing)
+*   **Machine Learning:** Scikit-Learn (Metrics, Preprocessing), XGBoost
+*   **Explainability (XAI):** SHAP (TreeExplainer)
 *   **Data Manipulation:** Pandas, Numpy
 *   **Visualization:** Matplotlib
 
@@ -50,12 +68,15 @@ The project is divided into three main stages, represented by three Jupyter Note
     1.  `data_analysis.ipynb`
     2.  `feature_engineering.ipynb`
     3.  `forecasting_models.ipynb`
+    4.  `advanced_analytics.ipynb` *(Optional - for Streaming & XAI)*
 
 ### 📊 Key Results
 
 *   **Data Skew:** Identified that a small fraction of items drive the majority of sales, justifying the focus on high-volume items/stores for the pilot.
 *   **Model Comparison:** Evaluated GBT, SARIMAX, and LSTM using RMSE, MAE, and SMAPE.
 *   **Dynamic Elasticity:** Discovered that the correlation between Oil Prices and Sales is not static, but fluctuates significantly, providing deeper economic context.
+*   **Real-Time Inference:** Demonstrated streaming inference with Spark Structured Streaming.
+*   **Explainability:** SHAP analysis revealed that lag features are the strongest predictors of sales.
 
 ---
 *Academic Project - Semester 6*
