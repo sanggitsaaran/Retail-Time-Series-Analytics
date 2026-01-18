@@ -58,7 +58,6 @@ models/
 # Documentation files (Word/PowerPoint - too large)
 *.docx
 *.pptx
-*.pdf
 
 # ==========================================
 # OS Generated Files

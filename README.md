@@ -132,7 +132,6 @@ bash hadoop_process/download_results.sh
 - **Web UI:** http://localhost:9870/explorer.html#/bda_tsa/processed/
 
 ** Complete Guide:** [hadoop_process/HADOOP_EXECUTION_GUIDE.md](hadoop_process/HADOOP_EXECUTION_GUIDE.md)
-** Data Safety:** [HDFS_DATA_PERSISTENCE.md](HDFS_DATA_PERSISTENCE.md)
 ---
 
 ## 📁 Directory Structure
@@ -156,7 +155,6 @@ BDA_TSA/
 │   │   └── HADOOP_EXECUTION_GUIDE.md     # Execution guide
 │   ├── hadoop_data/                      # Input CSVs (4 stores)
 │   ├── hadoop_output/                    # Processed Parquet + metrics
-│   └── HDFS_DATA_PERSISTENCE.md          # Data safety guide
 │
 ├── 📊 Dashboard & Models
 │   ├── app.py                            # Streamlit dashboard
@@ -165,10 +163,7 @@ BDA_TSA/
 │   └── models/                           # Saved model artifacts
 │
 └── 📚 Documentation
-    ├── README.md                         # This file
-    ├── PROJECT_REVIEW_DOCUMENTATION.md
-    ├── DASHBOARD_SETUP.md
-    └── ADVANCED_ANALYTICS_INSIGHTS.md
+    └── README.md                         # This file
 ```
 
 ---
