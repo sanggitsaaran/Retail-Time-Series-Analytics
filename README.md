@@ -1,4 +1,4 @@
-# 📊 Big Data Analysis & Time Series Forecasting
+﻿# 📊 Big Data Analysis & Time Series Forecasting
 ## Corporación Favorita Grocery Sales Forecasting
 
 [![Python](https://img.shields.io/badge/Python-3.8+-blue.svg)](https://www.python.org/)
@@ -30,6 +30,22 @@ Then open `http://localhost:8501` to explore:
 ---
 
 ## 📂 Project Structure
+
+### 🔹 Two Execution Paths
+
+**Path 1: Local Spark (Store 1 - Interactive Development)**
+- Jupyter notebooks in VS Code/JupyterLab
+- Processes 1.5M rows (Store 1 only)
+- Fast prototyping and ML experimentation
+- Output: `processed_features_parquet/store_nbr=1/`
+
+**Path 2: Hadoop Cluster (Stores 1-4 - Distributed Processing)**
+- Docker-based Hadoop cluster (HDFS + YARN + Spark)
+- Processes 6M rows (4 stores in parallel)
+- Demonstrates scalability and distributed computing
+- Output: `hadoop_output/features_4stores.parquet/`
+
+---
 
 ### Jupyter Notebooks (Execute in Order)
 
@@ -80,26 +96,82 @@ Then open `http://localhost:8501` to explore:
 
 ---
 
+##  Hadoop Distributed Processing
+
+**Process 4 stores (6M rows) using Docker Hadoop cluster**
+
+### Architecture
+- **HDFS:** Distributed storage across DataNodes (926GB available)
+- **YARN:** Resource management and job scheduling
+- **Spark 3.5.0:** Distributed processing with Window functions
+- **Docker:** 8-container cluster (namenode, datanode, resourcemanager, nodemanager, historyserver, spark, python-lab, mongodb)
+
+### Execution Files (`hadoop_process/` folder)
+- `upload_to_hdfs.sh` - Upload data to HDFS and set permissions
+- `feature_engineering_spark.py` - Main PySpark processing logic (lag features, rolling averages, 5-table joins)
+- `run_spark_pipeline.sh` - Execute Spark job in python-lab container
+- `download_results.sh` - Download results from HDFS to Windows
+- `HADOOP_EXECUTION_GUIDE.md` - Complete step-by-step execution guide
+
+### Quick Execution (WSL)
+```bash
+# Prerequisites: Docker Hadoop cluster running, data already in HDFS
+cd ~/CB.SC.U4AIE23247/bda_tsa_hadoop
+
+# Run Spark processing (6M rows  processed features)
+bash hadoop_process/run_spark_pipeline.sh
+
+# Download results to Windows
+bash hadoop_process/download_results.sh
+```
+
+### Outputs
+- **HDFS:** `hdfs://namenode:8020/bda_tsa/processed/features_4stores.parquet/` (partitioned by store_nbr)
+- **Local:** `hadoop_output/features_4stores.parquet/` (downloaded from HDFS)
+- **Local:** `hadoop_output/summary_metrics.csv` (4 rows, one per store)
+- **Web UI:** http://localhost:9870/explorer.html#/bda_tsa/processed/
+
+** Complete Guide:** [hadoop_process/HADOOP_EXECUTION_GUIDE.md](hadoop_process/HADOOP_EXECUTION_GUIDE.md)
+** Data Safety:** [HDFS_DATA_PERSISTENCE.md](HDFS_DATA_PERSISTENCE.md)
+---
+
 ## 📁 Directory Structure
 
 ```
 BDA_TSA/
-├── app.py                          # Interactive Streamlit dashboard
-├── requirements_dashboard.txt      # Minimal dashboard dependencies
-├── requirements.txt                # Full project dependencies
-├── data_analysis.ipynb            # EDA notebook
-├── feature_engineering.ipynb      # Feature creation
-├── forecasting_models.ipynb       # Model training
-├── advanced_analytics.ipynb       # Streaming & SHAP
-├── .gitignore                     # Git ignore rules
-└── README.md                      # This file
-
-# Generated folders (gitignored):
-├── processed_features_parquet/    # Engineered features
-├── stream_data/                   # Streaming simulation data
-├── models/                        # Saved model artifacts
-└── m5-forecasting-accuracy/       # Original dataset (125M rows)
+├── 📓 Local Spark Processing (Store 1)
+│   ├── data_analysis.ipynb
+│   ├── feature_engineering.ipynb
+│   ├── forecasting_models.ipynb
+│   ├── advanced_analytics.ipynb
+│   └── processed_features_parquet/
+│
+├── 🐘 Hadoop Cluster Processing (Stores 1-4)
+│   ├── extract_4_stores.py               # Data extraction (Windows)
+│   ├── hadoop_process/                   # WSL execution scripts
+│   │   ├── upload_to_hdfs.sh             # Upload data to HDFS
+│   │   ├── feature_engineering_spark.py  # PySpark processing logic
+│   │   ├── run_spark_pipeline.sh         # Execute Spark job
+│   │   ├── download_results.sh           # Download results
+│   │   └── HADOOP_EXECUTION_GUIDE.md     # Execution guide
+│   ├── hadoop_data/                      # Input CSVs (4 stores)
+│   ├── hadoop_output/                    # Processed Parquet + metrics
+│   └── HDFS_DATA_PERSISTENCE.md          # Data safety guide
+│
+├── 📊 Dashboard & Models
+│   ├── app.py                            # Streamlit dashboard
+│   ├── requirements_dashboard.txt
+│   ├── requirements.txt
+│   └── models/                           # Saved model artifacts
+│
+└── 📚 Documentation
+    ├── README.md                         # This file
+    ├── PROJECT_REVIEW_DOCUMENTATION.md
+    ├── DASHBOARD_SETUP.md
+    └── ADVANCED_ANALYTICS_INSIGHTS.md
 ```
+
+---
 
 ### 🎨 Interactive Dashboard (`app.py`)
 
@@ -299,20 +371,6 @@ streamlit run app.py
 
 ### Dependencies
 See `requirements.txt` (full) or `requirements_dashboard.txt` (minimal)
-
----
-
-## 📝 License
-
-Academic project for educational purposes - Semester 6, 2025-2026
-
----
-
-## 👥 Authors
-
-**Course:** Big Data Analytics + Time Series Analysis  
-**Institution:** [Your University Name]  
-**Semester:** 6 (Jan-May 2026)
 
 ---
 

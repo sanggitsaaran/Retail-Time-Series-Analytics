@@ -42,6 +42,10 @@ m5-forecasting-accuracy/
 data/
 datasets/
 
+# Hadoop generated data & outputs
+hadoop_data/
+hadoop_output/
+
 # Generated features & models
 processed_features_parquet/
 stream_data/
@@ -50,6 +54,11 @@ models/
 *.h5
 *.joblib
 *.model
+
+# Documentation files (Word/PowerPoint - too large)
+*.docx
+*.pptx
+*.pdf
 
 # ==========================================
 # OS Generated Files
